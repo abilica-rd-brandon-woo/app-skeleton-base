@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "title": "Todo スケルトン",
+    "description": "Next.js アプリケーションの実用的な出発点"
+  },
+  "Todo": {
+    "eyebrow": "APP SKELETON",
+    "title": "小さな Todo アプリ、堅実な土台。",
+    "description": "シンプルな実装で、フォーム、バリデーション、永続化、多言語化、テスト、独立した Docker スタックを示します。",
+    "language": "English",
+    "languageLabel": "英語に切り替える",
+    "form": {
+      "label": "Todo のタイトル",
+      "placeholder": "何をしますか？",
+      "submit": "Todo を追加",
+      "submitting": "追加中…",
+      "required": "Todo のタイトルを入力してください。",
+      "tooLong": "タイトルは200文字以内にしてください。",
+      "unknown": "Todo を保存できませんでした。もう一度お試しください。"
+    },
+    "list": {
+      "heading": "Todo 一覧",
+      "count": "{count}件",
+      "emptyTitle": "まだ Todo はありません",
+      "emptyDescription": "上のフォームから追加すると PostgreSQL に保存されます。",
+      "complete": "{title}を完了にする",
+      "reopen": "{title}を未完了に戻す",
+      "delete": "{title}を削除"
+    }
+  }
+}

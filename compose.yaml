@@ -1,0 +1,72 @@
+services:
+  db:
+    image: postgres:18.4-alpine3.23
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-app}
+      POSTGRES_DB: ${POSTGRES_DB:-app}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "pg_isready -U ${POSTGRES_USER:-app} -d ${POSTGRES_DB:-app}",
+        ]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - db-data:/var/lib/postgresql
+
+  web:
+    build:
+      context: .
+      target: development
+    init: true
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-app}:${POSTGRES_PASSWORD:-app}@db:5432/${POSTGRES_DB:-app}
+      NEXT_TELEMETRY_DISABLED: "1"
+      WATCHPACK_POLLING: "true"
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "wget --quiet --tries=1 --spider http://127.0.0.1:3000/api/health",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 120s
+    ports:
+      - name: web
+        target: 3000
+        published: "${WEB_PORT:-0}"
+        host_ip: 127.0.0.1
+    volumes:
+      - .:/app
+      - node-modules:/app/node_modules
+      - next-cache:/app/.next
+      - pnpm-store:/pnpm/store
+
+  e2e:
+    profiles: [test]
+    build:
+      context: .
+      target: e2e
+    init: true
+    environment:
+      BASE_URL: http://web:3000
+      CI: "1"
+    depends_on:
+      web:
+        condition: service_healthy
+
+volumes:
+  db-data:
+  next-cache:
+  node-modules:
+  pnpm-store:

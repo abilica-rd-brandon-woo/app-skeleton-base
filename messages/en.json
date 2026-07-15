@@ -1,0 +1,31 @@
+{
+  "Metadata": {
+    "title": "Todo Skeleton",
+    "description": "A production-minded starting point for a Next.js application"
+  },
+  "Todo": {
+    "eyebrow": "APP SKELETON",
+    "title": "A tiny todo app with a sturdy foundation.",
+    "description": "The example stays intentionally small while demonstrating forms, validation, persistence, localization, tests, and isolated Docker stacks.",
+    "language": "日本語",
+    "languageLabel": "Switch to Japanese",
+    "form": {
+      "label": "Todo title",
+      "placeholder": "What needs doing?",
+      "submit": "Add todo",
+      "submitting": "Adding…",
+      "required": "Enter a todo title.",
+      "tooLong": "Keep the title to 200 characters or fewer.",
+      "unknown": "The todo could not be saved. Please try again."
+    },
+    "list": {
+      "heading": "Your todos",
+      "count": "{count, plural, =0 {No todos} =1 {1 todo} other {# todos}}",
+      "emptyTitle": "Nothing here yet",
+      "emptyDescription": "Add the first todo above and it will be stored in PostgreSQL.",
+      "complete": "Mark {title} complete",
+      "reopen": "Reopen {title}",
+      "delete": "Delete {title}"
+    }
+  }
+}
